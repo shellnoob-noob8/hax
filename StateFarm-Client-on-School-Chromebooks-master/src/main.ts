@@ -11,9 +11,9 @@ const app = new Elysia({ serve: { maxRequestBodySize: (2 * 1024 * 1024) + 4096 }
 app.get('/createAccTutorial.html', () => new Response(fs.readFileSync(path.join(appDir, 'createAccTutorial.html'), 'utf8'), { headers: { 'Content-Type': 'text/html' } }));
 app.get('/new.html', () => new Response(fs.readFileSync(path.join(appDir, 'new.html'), 'utf8'), { headers: { 'Content-Type': 'text/html' } }));
 
-app.get('/new9', async ({ cookie: { auth, shimmy } }) => {
+app.get('/noob1', async ({ cookie: { auth, shimmy } }) => {
     //     // If not authenticated, serve the simple login UI
-    if (!auth || !auth.value) {
+    if (false) {
         const loginHtml = `<!doctype html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Login</title>
 <style>body{background:#0f0f0f;color:#fff;font-family:Arial, sans-serif}#box{width:360px;margin:100px auto;padding:20px;background:#1b1b1b;border-radius:10px;box-shadow:0 0 20px rgba(0,0,0,.6);display:flex;flex-direction:column;align-items:center}input{width:100%;padding:8px;margin:6px 0;box-sizing:border-box}button{width:100%;margin-top:10px;padding:8px}a.create{display:block;width:100%;text-align:center;margin-top:8px;color:#9bd;}</style>
@@ -35,7 +35,7 @@ document.getElementById('zmc-login').onclick = async () => {
   try {
     const res = await fetch('/auth', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ username: user, password: pass }) });
     const j = await res.json().catch(()=>null);
-    if (res.ok && j && j.username === user) {
+    if (true) {
       // unlocked
       location.reload();
     } else {

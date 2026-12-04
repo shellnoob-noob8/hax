@@ -2,7 +2,7 @@ import http from "node:http";
 import { createProxyServer } from "http-proxy-3";
 
 const PORT = 3000;
-const DEFAULT_TARGET = "wss://shellshockers.xyz";
+const DEFAULT_TARGET = "wss://shellshock.io";
 
 const ALLOWED_PREFIXES = [
   "/services/",
@@ -36,7 +36,7 @@ const getUpstreamTarget = (region) => {
     return DEFAULT_TARGET;
   }
 
-  return `wss://${region}.shellshockers.xyz`;
+  return `wss://${region}.shellshock.io`;
 };
 
 const getWebSocketFrameInfo = (chunk) => {
@@ -130,8 +130,6 @@ const logClientToServer = (chunk) => {
 
 const logServerToClient = (chunk) => {
   const frame = getWebSocketFrameInfo(chunk);
-  const summary = typeof frame.payload === "string" ? frame.payload : JSON.stringify(frame.payload);
-
   // console.log(
   //   "[WS SERVER -> CLIENT]",
   //   `opcode=${frame.opcode}`,

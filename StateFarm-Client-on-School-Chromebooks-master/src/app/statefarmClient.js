@@ -1,6 +1,6 @@
 // ==UserScript==
-// @name         Shell Shockers Aimbot & ESP: StateFarm Client V3 - Bloom, Chat, Botting, Unban & More, shellshockers.xyz
-// @description  Shell Shockers Aimbot & ESP of the highest level. Best shellshockers.xyz menu in 2025 with NO ADS! Many cheats such as Aimbot, PlayerESP, AmmoESP, Chams, Nametags, Join/Leave alerts, Chat Filter Bypass, AntiAFK, FOV Slider, Zooming, Player Stats, Auto Reload, Auto Unban and many more whilst having unsurpassed customisation options such as binding to any key, easily editable color scheme and themes - all on the fly!
+// @name         Shell Shockers Aimbot & ESP: StateFarm Client V3 - Bloom, Chat, Botting, Unban & More, shellshock.io
+// @description  Shell Shockers Aimbot & ESP of the highest level. Best shellshock.io menu in 2025 with NO ADS! Many cheats such as Aimbot, PlayerESP, AmmoESP, Chams, Nametags, Join/Leave alerts, Chat Filter Bypass, AntiAFK, FOV Slider, Zooming, Player Stats, Auto Reload, Auto Unban and many more whilst having unsurpassed customisation options such as binding to any key, easily editable color scheme and themes - all on the fly!
 // @author       Hydroflame521, enbyte, notfood, 1ust, OakSwingZZZ, Seq and de_Neuublue
 // @namespace    https://github.com/Hydroflame522/StateFarmClient/
 // @supportURL   https://github.com/Hydroflame522/StateFarmClient/-/issues/
@@ -34,7 +34,7 @@
 
 // @version      3.5.8
 
-// @match        *://*.shellshockers.xyz/*
+// @match        *://*.shellshock.io/*
 // @match        *://*.algebra.best/*
 // @match        *://*.algebra.monster/*
 // @match        *://*.algebra.vip/*
@@ -860,7 +860,7 @@ let attemptedInjection = false;
         'date', 'dick', 'fuck', 'fuk', 'suck', 'piss', 'hate', 'nude', 'fux', 'hate', 'pussy',
     ]; //filteredList[randomInt(0,filteredList.length-1)]
     let proxyList = [
-        'shellshockers.xyz', 'algebra.best', 'algebra.vip', 'biologyclass.club', 'combateggs.com', 'deadlyegg.com', 'deathegg.life', 'deathegg.world', 'eggbattle.com', 'eggboy.club', 'eggboy.me', 'eggboy.xyz', 'eggcombat.com', 'egg.dance',
+        'shellshock.io', 'algebra.best', 'algebra.vip', 'biologyclass.club', 'combateggs.com', 'deadlyegg.com', 'deathegg.life', 'deathegg.world', 'eggbattle.com', 'eggboy.club', 'eggboy.me', 'eggboy.xyz', 'eggcombat.com', 'egg.dance',
         'eggfacts.fun', 'egghead.institute', 'eggisthenewblack.com', 'eggsarecool.com', 'eggshock.com', 'eggshooter.best', 'eggshooter.com', 'eggwarfare.com', 'geometry.best', 'geometry.monster', 'geometry.pw', 'geometry.report', 'hardboiled.life',
         'hardshell.life', 'humanorganising.org', 'mathactivity.club', 'mathactivity.xyz', 'mathdrills.info', 'mathdrills.life', 'mathfun.rocks', 'mathgames.world', 'math.international',
         'mathlete.fun', 'mathlete.pro', 'overeasy.club', 'risenegg.com', 'scrambled.tech', 'scrambled.today', 'scrambled.us', 'scrambled.world', 'shellshockers.best', 'shellshockers.club', 'shellshockers.life', 'shellshockers.site',
@@ -4829,7 +4829,7 @@ z-index: 999999;
                 if (extract("titleAnimation")) {
                     favicon.href = (GM_info?.script?.icon || iconURL);
                 } else {
-                    favicon.href = 'https://www.google.com/s2/favicons?domain=shellshockers.xyz';
+                    favicon.href = 'https://www.google.com/s2/favicons?domain=shellshock.io';
                 };
                 document.getElementsByTagName('head')[0].appendChild(favicon);
                 previousTitleAnimation = extract("titleAnimation");
@@ -5334,7 +5334,7 @@ z-index: 999999;
                                 sendChatMessage('then click the browser button on the apps bar');
                             }, 6000);
                             setTimeout(() => {
-                                sendChatMessage('in the url bar, type in "shellshockers.xyz" and start playing.');
+                                sendChatMessage('in the url bar, type in "shellshock.io" and start playing.');
                             }, 9000);
                     }
     const addStreamsToInGameUI = function () {
@@ -8081,7 +8081,7 @@ z-index: 999999;
                 let isVisible;
                 const player = currentlyTargeting || playerLookingAt || undefined;
                 if (player && player[H.playing]) {
-                    isVisible = getLineOfSight(player);
+                    isVisible = true; // getLineOfSight(player);
                 };
                 highlightCrossHairReticleDot(extract("showLOS") ? isVisible : null);
 
@@ -8317,7 +8317,6 @@ z-index: 999999;
                         const directionVector = getDirectionVectorFacingTarget(player);
 
                         player.angleDiff = getAngularDifference(ss.MYPLAYER, { yawReal: calculateYaw(directionVector), pitchReal: calculatePitch(directionVector) });
-                        player.isVisible = getLineOfSight(player, extract("prediction"));
 
                         if (player.angleDiff < playerLookingAtMinimum) {
                             playerLookingAtMinimum = player.angleDiff;
@@ -8326,6 +8325,7 @@ z-index: 999999;
 
                         if (passedLists) { //is possibly an an enemy
                             if (isDoingAimbot) { //is doing aimbot and we care about getting a new target
+                                player.isVisible = getLineOfSight(player, extract("prediction"));
                                 if (player.adjustedDistance < enemyMinimumValue) { //for antisneak, not targeting
                                     enemyMinimumDistance = player.adjustedDistance;
                                     enemyNearest = player;
